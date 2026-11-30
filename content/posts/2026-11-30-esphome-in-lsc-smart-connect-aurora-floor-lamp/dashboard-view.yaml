@@ -1,0 +1,131 @@
+# Aurora Lamp - Home Assistant dashboard view (sub-view)
+#
+# Paste this as a new item under "views:" in the dashboard raw configuration
+# (Edit dashboard -> three dots -> Raw configuration editor).
+#
+# Requirements:
+#   - Custom cards (install via HACS or manually, then add them as resources):
+#       * more-info-card          https://github.com/thomasloven/lovelace-more-info-card
+#       * vertical-stack-in-card  https://github.com/ofekashery/vertical-stack-in-card
+#   - Entity IDs below assume the device is named "Aurora Lamp" in ESPHome
+#     (friendly_name "Aurora Lamp") with the aurora-lamp.yaml firmware.
+#     If your entities have different IDs, search/replace them.
+#
+# To open this view, link to it from another card, e.g.:
+#   tap_action:
+#     action: navigate
+#     navigation_path: /lovelace/lamp
+# (adjust /lovelace/ to your dashboard's URL path)
+
+- title: Lamp
+  path: lamp
+  subview: true
+  back_path: /lovelace/0   # change to the view/dashboard you want "back" to go to
+  cards:
+    - type: vertical-stack
+      cards:
+        # ---- Base: native-looking light dialog + white colour-temperature presets ----
+        - type: custom:vertical-stack-in-card
+          cards:
+            - type: custom:more-info-card
+              entity: light.aurora_lamp_base
+            - type: picture-elements
+              # transparent image, only used as a canvas for the preset circles
+              image: >-
+                data:image/svg+xml;utf8,<svg
+                xmlns="http://www.w3.org/2000/svg" width="500" height="70"/>
+              elements:
+                - type: icon
+                  icon: mdi:circle
+                  style:
+                    left: 10%
+                    top: 50%
+                    color: '#ff9a3c'
+                    --mdc-icon-size: 46px
+                  tap_action:
+                    action: perform-action
+                    perform_action: light.turn_on
+                    target:
+                      entity_id: light.aurora_lamp_base
+                    data:
+                      color_temp_kelvin: 2700
+                - type: icon
+                  icon: mdi:circle
+                  style:
+                    left: 30%
+                    top: 50%
+                    color: '#ffb36b'
+                    --mdc-icon-size: 46px
+                  tap_action:
+                    action: perform-action
+                    perform_action: light.turn_on
+                    target:
+                      entity_id: light.aurora_lamp_base
+                    data:
+                      color_temp_kelvin: 3000
+                - type: icon
+                  icon: mdi:circle
+                  style:
+                    left: 50%
+                    top: 50%
+                    color: '#ffd2a1'
+                    --mdc-icon-size: 46px
+                  tap_action:
+                    action: perform-action
+                    perform_action: light.turn_on
+                    target:
+                      entity_id: light.aurora_lamp_base
+                    data:
+                      color_temp_kelvin: 4000
+                - type: icon
+                  icon: mdi:circle
+                  style:
+                    left: 70%
+                    top: 50%
+                    color: '#ffe6cf'
+                    --mdc-icon-size: 46px
+                  tap_action:
+                    action: perform-action
+                    perform_action: light.turn_on
+                    target:
+                      entity_id: light.aurora_lamp_base
+                    data:
+                      color_temp_kelvin: 5000
+                - type: icon
+                  icon: mdi:circle
+                  style:
+                    left: 90%
+                    top: 50%
+                    color: '#f4f1ff'
+                    --mdc-icon-size: 46px
+                  tap_action:
+                    action: perform-action
+                    perform_action: light.turn_on
+                    target:
+                      entity_id: light.aurora_lamp_base
+                    data:
+                      color_temp_kelvin: 6500
+
+        # ---- Projector ----
+        - type: entities
+          title: Projector
+          entities:
+            - entity: light.aurora_lamp_projector
+              name: Projector
+            - entity: select.aurora_lamp_projector_effect
+              name: Effect
+            - entity: number.aurora_lamp_projector_speed
+              name: Speed
+            - entity: switch.aurora_lamp_projector_rotation
+              name: Rotation
+
+        # ---- Dome ring ----
+        - type: entities
+          title: Dome ring
+          entities:
+            - entity: light.aurora_lamp_dome_ring
+              name: Dome ring
+            - entity: select.aurora_lamp_ring_effect
+              name: Effect
+            - entity: number.aurora_lamp_ring_speed
+              name: Speed
