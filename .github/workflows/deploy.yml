@@ -63,7 +63,7 @@ jobs:
           hugo \
             --gc \
             --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
+            --baseURL "$(echo "${{ steps.pages.outputs.base_url }}" | sed "s|^http://|https://|")/"
 
       - name: Carica l'artifact
         uses: actions/upload-pages-artifact@v3
