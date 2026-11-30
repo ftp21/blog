@@ -1,0 +1,59 @@
+title = "ftp21 blog"
+baseURL = "http://localhost:1313/"
+theme = "hugo-blog-awesome"
+
+locale = "en-us"
+defaultContentLanguage = "en-us"
+enableEmoji = true
+ignoreErrors = ["additional-script-loading-error"]
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false
+
+[menu]
+  [[menu.main]]
+    pageRef = "/"
+    name = "Home"
+    url = "/"
+    weight = 10
+  [[menu.main]]
+    pageRef = "about"
+    name = "About"
+    url = "/about/"
+    weight = 30
+
+[params]
+  sitename = "ftp21 blog"
+  defaultColor = "auto" # dark, light, auto
+  description = "Taking things apart to understand how they work, then putting them back together my way."
+  mainSections = ["posts"]
+  toc = true
+  goToTop = true
+  dateFormat = "2 January 2006"
+  rssFeedDescription = "summary"
+
+  [params.author]
+    intro = "ftp21.eu"
+    name = "ftp21"
+    description = "Taking things apart to understand how they work, then putting them back together my way."
+
+  # Social icons (theme icon name + url), example:
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/ftp21"
+  [[params.socialIcons]]
+    name = "linkedin"
+    url = "https://www.linkedin.com/in/valerio-mancini-2520a067/"
+  [[params.socialIcons]]
+    name = "telegram"
+    url = "https://t.me/ftp21"
+
+[pagination]
+  pagerSize = 3 # articles per page on the home and list pages

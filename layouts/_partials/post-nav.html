@@ -1,0 +1,45 @@
+{{/*
+  Navigazione "precedente / successivo" tra gli articoli della stessa sezione.
+
+  Usa le classi che il tema stila gia' in assets/sass/_post.scss e _dark.scss
+  (.post-nav / .post-nav-item / .nav-arrow / .post-title): nel tema il CSS
+  esiste ma il markup non e' piu' presente in single.html, quindi qui non
+  serve CSS aggiuntivo.
+
+  Ordinamento (predefinito di Hugo: data decrescente), verificato su Hugo 0.160:
+    .PrevInSection -> articolo piu' VECCHIO
+    .NextInSection -> articolo piu' RECENTE
+  Per il lettore "precedente" = piu' vecchio, "successivo" = piu' recente.
+
+  L'allineamento destra/sinistra nel tema dipende da :nth-child(odd/even),
+  percio' quando manca l'articolo piu' vecchio si emette un segnaposto vuoto
+  per tenere il "successivo" a destra.
+
+  Disattivabile con `postNav = false` nel front matter della pagina
+  oppure in [params] di hugo.toml per tutto il sito.
+*/}}
+{{- $enabled := not (or
+      (eq (printf "%v" site.Params.postNav) "false")
+      (eq (printf "%v" .Params.postNav) "false")) -}}
+
+{{- $older := .PrevInSection -}}
+{{- $newer := .NextInSection -}}
+
+{{- if and $enabled (or $older $newer) }}
+<nav class="post-nav" aria-label="{{ i18n "post_nav.label" | default "Post navigation" }}">
+    {{- with $older }}
+    <a class="post-nav-item" href="{{ .RelPermalink }}" rel="prev">
+        <div class="nav-arrow">&larr; {{ i18n "post_nav.older" | default "Previous post" }}</div>
+        <span class="post-title">{{ .LinkTitle }}</span>
+    </a>
+    {{- else }}
+    <span class="post-nav-item" aria-hidden="true"></span>
+    {{- end }}
+    {{- with $newer }}
+    <a class="post-nav-item" href="{{ .RelPermalink }}" rel="next">
+        <div class="nav-arrow">{{ i18n "post_nav.newer" | default "Next post" }} &rarr;</div>
+        <span class="post-title">{{ .LinkTitle }}</span>
+    </a>
+    {{- end }}
+</nav>
+{{- end -}}

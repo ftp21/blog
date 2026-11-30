@@ -1,0 +1,12 @@
+{{- /*
+  Blocco comprimibile, come il vecchio sommario.
+  Uso:  {{% details summary="Titolo" %}} ...markdown... {{% /details %}}
+  Parametri: summary (testo cliccabile), open="true" per averlo aperto di default.
+*/ -}}
+{{- $summary := .Get "summary" | default (.Get 0) | default "Details" -}}
+<details class="collapsible"{{ if eq (.Get "open") "true" }} open{{ end }}>
+<summary><b>{{ $summary }}</b></summary>
+
+{{ .Inner }}
+
+</details>

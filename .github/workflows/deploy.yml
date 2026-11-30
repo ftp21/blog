@@ -1,0 +1,82 @@
+# Deploy del sito su GitHub Pages quando si crea un tag di versione.
+#
+#   git tag -a v1.0.0 -m "Prima release"
+#   git push origin v1.0.0
+#
+# Prerequisito (una volta sola): su GitHub, Settings -> Pages ->
+# "Build and deployment" -> Source: "GitHub Actions".
+name: Deploy
+# Nome della run in Actions: tag + messaggio del commit (es. il titolo
+# dell'articolo). Senza, GitHub a volte mostra solo "Deploy".
+run-name: "${{ github.ref_name }}: ${{ github.event.head_commit.message || 'deploy manuale' }}"
+
+on:
+  push:
+    tags:
+      - "v*"
+  # Permette di rilanciare il deploy a mano dalla tab Actions.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Un deploy alla volta; non annulla quello in corso per non pubblicare
+# un sito a metà.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # Mantenere allineato con .devcontainer/devcontainer.json e compose.yaml.
+  HUGO_VERSION: "0.160.0"
+  HUGO_ENVIRONMENT: production
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (con il tema in submodule)
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          # Storico completo: serve se in futuro si usano .GitInfo / .Lastmod.
+          fetch-depth: 0
+
+      - name: Installa Hugo extended ${{ env.HUGO_VERSION }}
+        run: |
+          set -euo pipefail
+          curl -fsSL \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin hugo
+          hugo version
+
+      - name: Configura GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      # baseURL viene da GitHub Pages (gestisce sia user.github.io/repo
+      # sia un dominio personalizzato), non da hugo.toml che punta a localhost.
+      - name: Build
+        run: |
+          hugo \
+            --gc \
+            --minify \
+            --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      - name: Carica l'artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy su GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

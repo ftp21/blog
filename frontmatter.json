@@ -1,0 +1,162 @@
+{
+  "$schema": "https://frontmatter.codes/frontmatter.schema.json",
+  "frontMatter.framework.id": "hugo",
+  "frontMatter.framework.startCommand": "./scripts/site.sh open",
+  "frontMatter.preview.host": "http://localhost:1313",
+  "frontMatter.preview.trailingSlash": true,
+  "frontMatter.site.baseURL": "http://localhost:1313",
+  "frontMatter.taxonomy.frontMatterType": "YAML",
+  "frontMatter.taxonomy.dateFormat": "yyyy-MM-dd'T'HH:mm:ssXXX",
+  "frontMatter.taxonomy.indentArrays": false,
+  "frontMatter.taxonomy.tags": [],
+  "frontMatter.taxonomy.categories": [],
+  "frontMatter.content.supportedFileTypes": [
+    "md"
+  ],
+  "frontMatter.content.defaultFileType": "md",
+  "frontMatter.content.publicFolder": "static",
+  "frontMatter.content.draftField": {
+    "name": "draft",
+    "type": "boolean"
+  },
+  "frontMatter.panel.openOnSupportedFile": true,
+  "frontMatter.content.pageFolders": [
+    {
+      "title": "Posts",
+      "path": "[[workspace]]/content/posts",
+      "contentTypes": [
+        "post"
+      ],
+      "previewPath": "/posts"
+    },
+    {
+      "title": "Pages",
+      "path": "[[workspace]]/content",
+      "contentTypes": [
+        "page"
+      ],
+      "excludeSubdir": true
+    }
+  ],
+  "frontMatter.taxonomy.contentTypes": [
+    {
+      "name": "post",
+      "pageBundle": true,
+      "previewPath": "/posts",
+      "fields": [
+        {
+          "type": "string",
+          "name": "title",
+          "title": "Title",
+          "required": true,
+          "single": true
+        },
+        {
+          "type": "string",
+          "name": "description",
+          "title": "Description",
+          "description": "Used in previews, meta tags and the RSS feed",
+          "single": true
+        },
+        {
+          "type": "datetime",
+          "name": "date",
+          "title": "Publish date",
+          "isPublishDate": true,
+          "default": "{{now}}"
+        },
+        {
+          "type": "draft",
+          "name": "draft",
+          "title": "Draft",
+          "description": "Drafts show up locally but stay out of the deploy",
+          "default": true
+        },
+        {
+          "type": "tags",
+          "name": "tags",
+          "title": "Tag"
+        },
+        {
+          "type": "categories",
+          "name": "categories",
+          "title": "Categories"
+        },
+        {
+          "type": "image",
+          "name": "images",
+          "title": "Open Graph image",
+          "description": "Image shown when the link is shared",
+          "isPreviewImage": true,
+          "multiple": true,
+          "default": []
+        },
+        {
+          "type": "boolean",
+          "name": "isStarred",
+          "title": "Featured",
+          "description": "Shows a star next to the title in the list",
+          "default": false
+        },
+        {
+          "type": "boolean",
+          "name": "toc",
+          "title": "Table of contents",
+          "description": "Overrides params.toc in hugo.toml",
+          "default": true
+        },
+        {
+          "type": "boolean",
+          "name": "postNav",
+          "title": "Previous/next navigation",
+          "description": "Uncheck to hide it on this post",
+          "default": true
+        },
+        {
+          "type": "boolean",
+          "name": "math",
+          "title": "KaTeX formulas",
+          "default": false
+        },
+        {
+          "type": "boolean",
+          "name": "exclude_from_rss",
+          "title": "Exclude from RSS feed",
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "page",
+      "pageBundle": false,
+      "fields": [
+        {
+          "type": "string",
+          "name": "title",
+          "title": "Title",
+          "required": true,
+          "single": true
+        },
+        {
+          "type": "string",
+          "name": "description",
+          "title": "Description",
+          "single": true
+        },
+        {
+          "type": "datetime",
+          "name": "date",
+          "title": "Date",
+          "isPublishDate": true,
+          "default": "{{now}}"
+        },
+        {
+          "type": "draft",
+          "name": "draft",
+          "title": "Draft",
+          "default": true
+        }
+      ]
+    }
+  ]
+}

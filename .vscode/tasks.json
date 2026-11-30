@@ -1,0 +1,102 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Sito: avvia e apri nel browser",
+      "detail": "Avvia il server (se non e' gia' attivo) e apre il sito nel browser della macchina fisica",
+      "type": "shell",
+      "command": "./scripts/site.sh open",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Sito: start (background)",
+      "detail": "Avvia hugo server con le bozze, senza aprire il browser",
+      "type": "shell",
+      "command": "./scripts/site.sh start",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true }
+    },
+    {
+      "label": "Sito: stop",
+      "detail": "Ferma il server avviato in background",
+      "type": "shell",
+      "command": "./scripts/site.sh stop",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true }
+    },
+    {
+      "label": "Sito: restart",
+      "detail": "Ferma e riavvia il server in background",
+      "type": "shell",
+      "command": "./scripts/site.sh restart",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true }
+    },
+    {
+      "label": "Sito: status",
+      "detail": "Mostra se il server e' attivo",
+      "type": "shell",
+      "command": "./scripts/site.sh status",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true }
+    },
+    {
+      "label": "Sito: debug (log verboso)",
+      "detail": "Server in primo piano con log debug, bozze/futuri/scaduti e avvisi sui template",
+      "type": "shell",
+      "command": "./scripts/site.sh debug",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "Sito: logs",
+      "detail": "Segue il log del server in background",
+      "type": "shell",
+      "command": "./scripts/site.sh logs",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "Sito: build produzione",
+      "detail": "hugo --gc --minify (output in public/)",
+      "type": "shell",
+      "command": "./scripts/site.sh build",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "group": "build"
+    },
+    {
+      "label": "Sito: clean",
+      "detail": "Rimuove public/, resources/_gen/ e .hugo_build.lock",
+      "type": "shell",
+      "command": "./scripts/site.sh clean",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true }
+    },
+    {
+      "label": "Sito: nuovo articolo",
+      "detail": "Chiede titolo e tag, crea content/posts/<slug>/index.md e lo apre",
+      "type": "shell",
+      "command": "./scripts/site.sh new \"${input:titolo}\" --tags \"${input:tags}\"",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "titolo",
+      "type": "promptString",
+      "description": "Titolo dell'articolo (es. Il mio primo post)"
+    },
+    {
+      "id": "tags",
+      "type": "promptString",
+      "description": "Tag separati da virgola (lascia vuoto per nessuno)",
+      "default": ""
+    }
+  ]
+}

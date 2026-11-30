@@ -1,0 +1,36 @@
+{{/*
+  Override di postCard.html del tema: card con immagine Open Graph (params.images[0]),
+  titolo, descrizione, data e tag. Usata da home e liste.
+  Senza immagine: segnaposto a gradiente. Le bozze mostrano il badge "Draft".
+*/}}
+{{- $img := "" -}}
+{{- with .Params.images -}}
+    {{- if reflect.IsSlice . -}}{{- with index . 0 -}}{{- $img = $.Resources.GetMatch . -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- $configDateFormat := site.Params.dateFormat | default "2 Jan 2006" -}}
+{{- $text := .Description | default (.Summary | plainify | truncate 150) -}}
+
+<article class="post-card">
+    {{- with $img }}
+    {{- $thumb := .Fill "960x540 webp q85 Center" }}
+    <span class="post-card-media"><span class="post-card-img" role="img" aria-label="" style="background-image: url({{ $thumb.RelPermalink }})"></span></span>
+    {{- else }}
+    <span class="post-card-media" aria-hidden="true"></span>
+    {{- end }}
+    <div class="post-card-body">
+        <div class="post-card-meta">
+            <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format $configDateFormat }}</time>
+            {{- if .Draft }}<span class="post-card-draft">Draft</span>{{ end }}
+            {{- if .Params.isStarred }}
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" class="post-card-star" aria-label="Featured"><path d="M16 23.027L24.24 28l-2.187-9.373 7.28-6.307-9.587-.827-3.747-8.827-3.747 8.827-9.587.827 7.267 6.307L7.759 28l8.24-4.973z"></path></svg>
+            {{- end }}
+        </div>
+        <h4 class="post-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
+        {{- with $text }}<p class="post-card-desc">{{ . }}</p>{{ end }}
+        {{- with .Params.tags }}
+        <div class="post-card-tags">
+            {{- range . }}<span class="post-card-tag">#{{ . }}</span>{{ end }}
+        </div>
+        {{- end }}
+    </div>
+</article>

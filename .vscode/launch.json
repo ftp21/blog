@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  // Il tipo "node-terminal" serve solo a eseguire un comando di shell dal
+  // pannello Run & Debug: non serve Node installato nel container.
+  // Il browser si apre sulla macchina fisica, non nel container
+  // (vedi open_url() in scripts/site.sh e serverReadyAction qui sotto).
+  "configurations": [
+    {
+      "name": "Sito: avvia e apri nel browser",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "./scripts/site.sh open",
+      "cwd": "${workspaceFolder}",
+      "presentation": { "group": "sito", "order": 1 }
+    },
+    {
+      "name": "Sito: debug (log verboso)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "./scripts/site.sh debug",
+      "cwd": "${workspaceFolder}",
+      // Il server resta in primo piano: il pulsante Stop lo ferma davvero.
+      // Appena Hugo annuncia la porta, VS Code apre l'URL sull'host.
+      "serverReadyAction": {
+        "pattern": "Web Server is available at (https?://\\S+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      },
+      "presentation": { "group": "sito", "order": 2 }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{{/*
+  Head additions (hook "custom-head.html" provided by the theme; included via the
+  head.html override in this folder).
+  - IBM Plex Sans for all text and IBM Plex Mono for code, self-hosted in
+    static/fonts/plex-* (Fontsource 5.3.0, SIL OFL 1.1, latin subset).
+  - Styles for the site title bar that appears when scrolling down.
+*/}}
+<link rel="preload" href="{{ "fonts/plex-sans/ibm-plex-sans-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/plex-sans/ibm-plex-sans-latin-700-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<style>
+    @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url({{ "fonts/plex-sans/ibm-plex-sans-latin-400-normal.woff2" | relURL }}) format("woff2"); }
+    @font-face { font-family: "IBM Plex Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url({{ "fonts/plex-sans/ibm-plex-sans-latin-400-italic.woff2" | relURL }}) format("woff2"); }
+    @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url({{ "fonts/plex-sans/ibm-plex-sans-latin-500-normal.woff2" | relURL }}) format("woff2"); }
+    @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url({{ "fonts/plex-sans/ibm-plex-sans-latin-600-normal.woff2" | relURL }}) format("woff2"); }
+    @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url({{ "fonts/plex-sans/ibm-plex-sans-latin-700-normal.woff2" | relURL }}) format("woff2"); }
+    @font-face { font-family: "IBM Plex Sans"; font-style: italic; font-weight: 700; font-display: swap; src: url({{ "fonts/plex-sans/ibm-plex-sans-latin-700-italic.woff2" | relURL }}) format("woff2"); }
+    @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url({{ "fonts/plex-mono/ibm-plex-mono-latin-400-normal.woff2" | relURL }}) format("woff2"); }
+    @font-face { font-family: "IBM Plex Mono"; font-style: italic; font-weight: 400; font-display: swap; src: url({{ "fonts/plex-mono/ibm-plex-mono-latin-400-italic.woff2" | relURL }}) format("woff2"); }
+    @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 700; font-display: swap; src: url({{ "fonts/plex-mono/ibm-plex-mono-latin-700-normal.woff2" | relURL }}) format("woff2"); }
+    :root { --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; }
+    body, h1, h2, h3, h4, h5, h6, input, button, select, textarea { font-family: var(--sans); }
+    /* The theme uses Consolas / Ubuntu Mono for these */
+    code, pre, kbd, samp, .post-updated-at { font-family: var(--mono); }
+
+    /* Site title bar: hidden at the top of the page, slides in once the navbar is gone */
+    .scroll-title { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: center; height: 52px; padding-top: env(safe-area-inset-top, 0px); background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(128, 128, 128, .2); transform: translateY(-100%); transition: transform .25s ease; }
+    .scroll-title.show { transform: translateY(0); }
+    .scroll-title a { color: inherit; text-decoration: none; font-weight: 700; font-size: 1.1rem; letter-spacing: .01em; }
+    html.dark .scroll-title { background: rgba(19, 20, 24, .88); }
+    @media (prefers-color-scheme: dark) { html:not(.light) .scroll-title { background: rgba(19, 20, 24, .88); } }
+    @media (prefers-reduced-motion: reduce) { .scroll-title { transition: none; } }
+</style>

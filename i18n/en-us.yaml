@@ -1,0 +1,9 @@
+## POST NAV (theme additions) ##
+- id: "post_nav.label"
+  translation: "Post navigation"
+
+- id: "post_nav.older"
+  translation: "Previous post"
+
+- id: "post_nav.newer"
+  translation: "Next post"

@@ -1,0 +1,23 @@
+{{/* Override of the theme 404: same layout as the rest of the site (post wrapper, title, cards' style button). */}}
+{{ define "title" }}404 · {{ site.Title }}{{ end }}
+
+{{ define "main" }}
+<div class="wrapper post">
+    <main class="page-content" aria-label="Content">
+        <article class="not-found">
+            <header class="header">
+                <h1 class="header-title">404 · Page not found</h1>
+            </header>
+            <div class="page-content">
+                <p>Looks like this page didn't survive the operation. It might have been moved, renamed, or it never existed in the first place.</p>
+                <p><a class="not-found-home" href="{{ site.Home.RelPermalink }}">&larr; Back to the home page</a></p>
+            </div>
+        </article>
+    </main>
+</div>
+<style>
+    .not-found { min-height: 45vh; }
+    .not-found-home { display: inline-flex; align-items: center; height: 2.4rem; padding: 0 1.1rem; margin-top: .5rem; border: 1px solid rgba(128, 128, 128, .35); border-radius: 999px; color: inherit; text-decoration: none; transition: border-color .15s, background .15s; }
+    .not-found-home:hover { border-color: rgba(24, 181, 240, .8); background: rgba(24, 181, 240, .12); }
+</style>
+{{ end }}

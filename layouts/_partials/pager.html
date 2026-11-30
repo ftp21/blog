@@ -1,0 +1,14 @@
+{{/* Paginazione: Prev / numeri / Next. Si riceve il paginator come contesto. */}}
+{{- if gt .TotalPages 1 -}}
+<nav class="pager" aria-label="Pagination">
+    {{- if .HasPrev }}<a class="pager-btn" href="{{ .Prev.URL }}" rel="prev">&larr; Newer</a>{{ else }}<span class="pager-btn disabled" aria-hidden="true">&larr; Newer</span>{{ end }}
+    <span class="pager-pages">
+        {{- $current := .PageNumber -}}
+        {{- range .Pagers }}
+        {{- if eq .PageNumber $current }}<span class="pager-num current" aria-current="page">{{ .PageNumber }}</span>
+        {{- else }}<a class="pager-num" href="{{ .URL }}">{{ .PageNumber }}</a>{{ end }}
+        {{- end }}
+    </span>
+    {{- if .HasNext }}<a class="pager-btn" href="{{ .Next.URL }}" rel="next">Older &rarr;</a>{{ else }}<span class="pager-btn disabled" aria-hidden="true">Older &rarr;</span>{{ end }}
+</nav>
+{{- end -}}

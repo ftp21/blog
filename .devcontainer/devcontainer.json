@@ -1,0 +1,59 @@
+{
+  "name": "Hugo Blog",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "args": {
+      "HUGO_VERSION": "0.160.0"
+    }
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  // Login e config di Claude Code su un volume Docker: sopravvivono ai rebuild.
+  // Nome fisso => condiviso con gli altri devcontainer che usano lo stesso volume.
+  "mounts": [
+    "source=claude-code-config,target=/home/vscode/.claude,type=volume",
+    // Same for the GitHub CLI login (gh auth login)
+    "source=gh-cli-config,target=/home/vscode/.config/gh,type=volume"
+  ],
+  // Fa finire anche .claude.json (normalmente in ~) dentro il volume.
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+  },
+  "forwardPorts": [
+    1313
+  ],
+  "portsAttributes": {
+    "1313": {
+      "label": "Hugo server",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "bash scripts/setup.sh",
+  "postStartCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "eliostruyf.vscode-front-matter",
+        "budparr.language-hugo-vscode",
+        "tamasfe.even-better-toml",
+        "yzhang.markdown-all-in-one",
+        "zaaack.markdown-editor",
+        "DavidAnson.vscode-markdownlint",
+        "streetsidesoftware.code-spell-checker",
+        "EditorConfig.EditorConfig",
+        "anthropic.claude-code"
+      ],
+      "settings": {
+        "files.eol": "\n",
+        "editor.formatOnSave": false,
+        "[markdown]": {
+          "editor.wordWrap": "on"
+        },
+        "cSpell.language": "en"
+      }
+    }
+  }
+}

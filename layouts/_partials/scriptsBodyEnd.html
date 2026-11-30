@@ -1,0 +1,120 @@
+{{ $main := slice (resources.Get "js/main.js") }}
+
+{{ if .Site.Params.goToTop }}
+    {{ $main = $main | append (resources.Get "js/goToTop.js") }}
+{{ end }}
+
+{{ $custom := slice }}
+{{ range $script := .Site.Params.additionalScripts }}
+    {{ $script_res := resources.Get $script }}
+    {{ if not $script_res}}
+        {{ erroridf "additional-script-loading-error" "Failed to load script \"%s\"" $script }}
+    {{ else }}
+        {{ $custom = $custom | append (resources.Get .) }}
+    {{ end }}
+{{ end }}
+
+{{ if hugo.IsProduction }}
+    {{ $main = $main | resources.Concat "js/main.js" | resources.Minify | resources.Fingerprint }}
+    <script src="{{  $main.Permalink }}" integrity="{{ $main.Data.Integrity }}"></script>
+
+    {{ if gt (len $custom) 0 }}
+        {{ $custom = $custom | resources.Concat "js/custom.js" | resources.Minify | resources.Fingerprint }}
+        <script src="{{  $custom.Permalink }}" integrity="{{ $custom.Data.Integrity }}"></script>
+    {{ end }}
+{{ else }}
+    {{ $main = $main | resources.Concat "js/main.js" }}
+    <script async src="{{  $main.Permalink }}" ></script>
+
+    {{ if gt (len $custom) 0 }}
+        {{ $custom = $custom | resources.Concat "js/custom.js" }}
+        <script async src="{{  $custom.Permalink }}" ></script>
+    {{ end }}
+{{ end }}
+
+{{/* Pulsante "copia negli appunti" su ogni blocco di codice */}}
+<style>
+    .highlight { position: relative; }
+    .copy-btn { position: absolute; top: .4rem; right: .4rem; width: 2rem; height: 2rem; padding: 0; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(128, 128, 128, .4); border-radius: .3rem; background: rgba(128, 128, 128, .15); color: inherit; cursor: pointer; opacity: .6; transition: opacity .15s; }
+    .highlight:hover .copy-btn, .copy-btn:focus-visible, .copy-btn.done { opacity: 1; }
+    .copy-btn svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<script>
+(function () {
+    var ICON_COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+    var ICON_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+        return new Promise(function (resolve, reject) {
+            var t = document.createElement('textarea');
+            t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+            document.body.appendChild(t); t.select();
+            try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
+            document.body.removeChild(t);
+        });
+    }
+    document.querySelectorAll('div.highlight').forEach(function (block) {
+        if (block.getAttribute('copy') === 'false') return;
+        var code = block.querySelector('pre code') || block.querySelector('pre');
+        if (!code) return;
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'copy-btn';
+        btn.title = 'Copy'; btn.setAttribute('aria-label', 'Copy code to clipboard');
+        btn.innerHTML = ICON_COPY;
+        btn.addEventListener('click', function () {
+            copyText(code.innerText).then(function () {
+                btn.innerHTML = ICON_OK; btn.classList.add('done');
+                setTimeout(function () { btn.innerHTML = ICON_COPY; btn.classList.remove('done'); }, 1500);
+            });
+        });
+        block.appendChild(btn);
+    });
+})();
+</script>
+
+{{/* Stili delle card degli articoli (postCard.html): qui, una volta per pagina */}}
+<style>
+    .post-card { position: relative; display: flex; flex-direction: column; margin: 0 0 1.25rem; border: 1px solid rgba(128, 128, 128, .28); border-radius: 16px; overflow: hidden; background: rgba(128, 128, 128, .06); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .post-card:hover, .post-card:focus-within { transform: translateY(-3px); border-color: rgba(24, 181, 240, .7); box-shadow: 0 10px 28px rgba(0, 0, 0, .14); }
+    .post-card-media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: linear-gradient(135deg, #18b5f0, #0a4f7a); }
+    .post-card-img { position: absolute; inset: 0; background-size: cover; background-position: center; background-repeat: no-repeat; transition: transform .35s ease; }
+    .post-card:hover .post-card-img { transform: scale(1.04); }
+    .post-card-body { display: flex; flex-direction: column; gap: .45rem; padding: 1rem 1.2rem 1.15rem; }
+    .post-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .8rem; opacity: .75; }
+    .post-card-title { margin: 0; font-size: 1.3rem; line-height: 1.25; }
+    .post-card-title a { color: inherit; text-decoration: none; }
+    .post-card-title a::after { content: ""; position: absolute; inset: 0; } /* tutta la card cliccabile */
+    .post-card-desc { margin: 0; font-size: .95rem; line-height: 1.5; opacity: .85; }
+    .post-card-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .35rem; }
+    .post-card-tag, .post-card-draft { padding: .1rem .55rem; border-radius: 999px; font-size: .72rem; border: 1px solid rgba(128, 128, 128, .35); }
+    .post-card-draft { border-color: rgba(232, 112, 42, .7); color: #e8702a; }
+    .post-card-star { width: 1rem; height: 1rem; color: #f5b301; }
+    .pager { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 1.75rem 0 1rem; }
+    .pager-pages { display: flex; gap: .35rem; }
+    .pager-btn, .pager-num { display: inline-flex; align-items: center; justify-content: center; min-width: 2.2rem; height: 2.2rem; padding: 0 .85rem; border: 1px solid rgba(128, 128, 128, .35); border-radius: 999px; color: inherit; text-decoration: none; font-size: .9rem; transition: border-color .15s, background .15s; }
+    .pager-num { padding: 0; }
+    a.pager-btn:hover, a.pager-num:hover { border-color: rgba(24, 181, 240, .8); background: rgba(24, 181, 240, .12); }
+    .pager-num.current { background: #18b5f0; border-color: #18b5f0; color: #fff; font-weight: 600; }
+    .pager-btn.disabled { opacity: .35; }
+    @media (prefers-reduced-motion: reduce) { .post-card, .post-card-img { transition: none; } }
+</style>
+{{/* Pulsante "go to top": logo nero su sfondo bianco, uguale in tema chiaro e scuro */}}
+<style>
+    #totop, .dark #totop, body[data-theme] #totop { background-color: #fff !important; color: #000 !important; box-shadow: 0 2px 10px rgba(0, 0, 0, .25); padding: 4px; }
+    #totop:hover, .dark #totop:hover { background-color: #f0f0f0 !important; }
+    #totop svg { height: 40px; width: 36px; }
+    /* "To Top" label under the icon */
+    #totop { text-decoration: none; text-align: center; }
+    #totop::after { content: "To Top"; display: block; font-size: .6rem; font-weight: 600; line-height: 1; letter-spacing: .02em; padding: 2px 0 1px; white-space: nowrap; }
+</style>
+
+{{/* Site title bar shown in the middle of the screen top only after scrolling past the navbar (styles in custom-head.html) */}}
+<div class="scroll-title" aria-hidden="true"><a href="{{ site.Home.RelPermalink }}" tabindex="-1">{{ site.Title }}</a></div>
+<script>
+(function () {
+    var bar = document.querySelector(".scroll-title"), nav = document.querySelector(".navbar");
+    if (!bar || !nav) return;
+    function update() { bar.classList.toggle("show", nav.getBoundingClientRect().bottom < 0); }
+    update(); window.addEventListener("scroll", update, { passive: true });
+})();
+</script>

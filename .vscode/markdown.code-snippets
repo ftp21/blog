@@ -1,0 +1,56 @@
+{
+  // Scrivi il prefisso e premi Tab/Invio. Tab sposta tra i campi.
+  "Front matter articolo": {
+    "scope": "markdown",
+    "prefix": ["fm", "frontmatter"],
+    "description": "Front matter completo per un articolo",
+    "body": [
+      "---",
+      "title: \"${1:Titolo dell'articolo}\"",
+      "date: ${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}T${CURRENT_HOUR}:${CURRENT_MINUTE}:${CURRENT_SECOND}Z",
+      "draft: ${2|true,false|}",
+      "description: \"${3}\"",
+      "tags: [${4}]",
+      "categories: [${5}]",
+      "---",
+      "",
+      "$0"
+    ]
+  },
+  "Parametro: stellina nell'elenco": {
+    "scope": "markdown",
+    "prefix": "fm-starred",
+    "description": "isStarred: mostra una stellina accanto al titolo nell'elenco",
+    "body": ["isStarred: ${1|true,false|}"]
+  },
+  "Parametro: indice dei contenuti": {
+    "scope": "markdown",
+    "prefix": "fm-toc",
+    "description": "toc / tocOpen: sovrascrive le impostazioni di hugo.toml",
+    "body": ["toc: ${1|true,false|}", "tocOpen: ${2|false,true|}"]
+  },
+  "Parametro: escludi dal feed RSS": {
+    "scope": "markdown",
+    "prefix": "fm-norss",
+    "description": "exclude_from_rss: tiene l'articolo fuori dal feed",
+    "body": ["exclude_from_rss: true"]
+  },
+  "Parametro: immagine social": {
+    "scope": "markdown",
+    "prefix": "fm-image",
+    "description": "images: immagine per Open Graph / Twitter card",
+    "body": ["images: [\"${1:copertina.jpg}\"]"]
+  },
+  "Parametro: formule KaTeX": {
+    "scope": "markdown",
+    "prefix": "fm-math",
+    "description": "math: abilita KaTeX su questo articolo",
+    "body": ["math: true"]
+  },
+  "Parametro: nascondi precedente/successivo": {
+    "scope": "markdown",
+    "prefix": "fm-nonav",
+    "description": "postNav: false disattiva la navigazione tra articoli",
+    "body": ["postNav: false"]
+  }
+}

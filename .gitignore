@@ -1,0 +1,11 @@
+public/
+resources/_gen/
+.hugo_build.lock
+.hugo-dev/
+*.log
+
+# Cache locale di Front Matter CMS (la configurazione, frontmatter.json, va versionata)
+.frontmatter/database/
+
+# Private working notes (Home Assistant address, automation IDs): never commit
+aurora-lamp-handoff.md
